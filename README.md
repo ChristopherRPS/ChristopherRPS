@@ -9,16 +9,28 @@ Apasionado por el **análisis y transformación de datos** para generar *insight
 
 ## 🚀 Tech Stack
 
-**Data & BI:** Python (Pandas, NumPy, Scikit-learn, XGBoost), SQL, Power BI, Metabase
-**Pipelines & Orquestación:** Airflow, dbt, Kafka/Redpanda
-**Bases de Datos:** PostgreSQL, MySQL, SQL Server, MongoDB
-**Cloud:** Microsoft Azure
-**Web:** React, Node.js, Express
-**Otros:** Docker, Git/GitHub, JWT, Stripe API, Cloudinary
+* **Data & BI:** Python (Pandas, NumPy, Scikit-learn, XGBoost), SQL, Power BI, Metabase
+* **Pipelines & Orquestación:** PySpark, Databricks, Airflow, dbt, Kafka/Redpanda
+* **Bases de Datos:** PostgreSQL, MySQL, SQL Server, MongoDB
+* **Cloud:** Microsoft Azure, Databricks
+* **Web:** React, Node.js, Express
+* **Otros:** Docker, Terraform, Git/GitHub, JWT, Stripe API, Cloudinary
 
 ---
 
 ## 📌 Proyectos Destacados
+
+### 🇵🇪 Procesamiento Distribuido de Denuncias Policiales — PySpark + Delta Lake
+* Pipeline a escala con **PySpark** sobre **Delta Lake** en **Databricks**, arquitectura bronze/silver/gold, procesando ~369 mil registros reales (7.36 millones de denuncias representadas) de la PNP
+* 2 bugs reales de calidad de datos encontrados y corregidos (padding de ubigeo en el 39% de las filas, geografía canónica por ubigeo), validados contra el 100% de los datos reales
+* Orquestado con **Databricks Workflows** (3 tareas encadenadas), particionamiento explícito y joins optimizados (**broadcast join** confirmado en el plan físico de ejecución)
+🔗 [Repositorio en GitHub](https://github.com/ChristopherRPS/denuncias-policiales-pyspark-peru)
+
+### ☁️ ELT de Indicadores Económicos del BCRP — Azure
+* Pipeline ELT con **dbt** (bronze/silver/gold) sobre **Azure Database for PostgreSQL**, infraestructura provisionada como código con **Terraform** (Resource Group, ADLS Gen2, Key Vault, PostgreSQL Flexible Server)
+* Extracción real del API del BCRP (tipo de cambio, reservas internacionales, inflación), con **ADLS Gen2** como landing zone del dato crudo
+* Corriendo de punta a punta tanto en local (DuckDB) como en Azure real, con 9/9 tests de calidad de dbt en verde en ambos entornos
+🔗 [Repositorio en GitHub](https://github.com/ChristopherRPS/elt-bcrp-azure-dbt)
 
 ### 💳 Scoring de Riesgo Crediticio
 * Modelo de probabilidad de default (**XGBoost**, AUC 0.76, KS 0.39) sobre el dataset Home Credit Default Risk
